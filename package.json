@@ -54,6 +54,7 @@
     "docs/safety.md",
     "docs/memory-search.md",
     "docs/memory-search-cache.md",
+    "docs/graph-schema.md",
     "docs/product-principles.md",
     "docs/spec",
     "docs/environment-formatters.md",
