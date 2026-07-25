@@ -520,4 +520,3 @@ export class HelixDbResearchQueries implements GraphResearchQueries {
     return unwrapProjected<GraphContinuationResult>(raw.handoffs);
   }
 }
-

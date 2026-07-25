@@ -120,4 +120,3 @@ describe("HelixDB research adapter", () => {
     }
   });
 });
-

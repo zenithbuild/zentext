@@ -89,4 +89,3 @@ describe("Oxigraph research adapter", () => {
     );
   });
 });
-

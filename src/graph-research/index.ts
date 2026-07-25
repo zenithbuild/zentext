@@ -36,4 +36,3 @@ export {
   type GraphTaskFileResult,
   type GraphTaskVerificationResult,
 } from "./graph-research-contract.js";
-
