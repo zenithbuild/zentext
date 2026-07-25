@@ -6,6 +6,15 @@
  */
 
 export {
+  HELIXDB_ADAPTER_VERSION,
+  HelixDbAdapterError,
+  HelixDbResearchQueries,
+  type HelixDbAdapterOptions,
+  type HelixDbLoadResult,
+  loadGraphIntoHelixDb,
+} from "./helixdb-adapter.js";
+
+export {
   OXIGRAPH_ADAPTER_VERSION,
   OxigraphAdapterError,
   OxigraphResearchQueries,
