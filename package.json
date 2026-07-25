@@ -24,6 +24,7 @@
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^24.0.0",
+    "oxigraph": "^0.5.9",
     "typescript": "^5.8.0",
     "vitest": "^3.0.0"
   },
@@ -63,7 +64,9 @@
     "docs/releases/0.1.0-dev.3.md",
     "docs/demo/portable-continuation",
     "LICENSE",
-    "!dist/proof"
+    "!dist/proof",
+    "docs/oxigraph-poc.md",
+    "docs/implementation/oxigraph-poc-adr.md"
   ],
   "repository": {
     "type": "git",
