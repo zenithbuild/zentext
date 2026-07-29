@@ -76,6 +76,16 @@ extra network clients.
 used by both the Oxigraph and HelixDB test files. The fixture
 `tests/fixtures/graph-fixture.ts` is unchanged.
 
+Run the explicit integration suite with:
+
+```bash
+npm run test:research:helix
+```
+
+This command requires a working Docker-compatible runtime and fails clearly
+when one is unavailable. HelixDB is intentionally excluded from `npm test` and
+the Docker-free `npm run verify` release gate.
+
 ## Determinism
 
 * Zentext node identities are derived deterministically from canonical record
@@ -93,7 +103,8 @@ used by both the Oxigraph and HelixDB test files. The fixture
 * The adapter does not implement task leases, collision detection, conflict
   resolution, or any later roadmap behavior.
 
-## Next step
+## Current disposition
 
-Issue #42 will compare SQLite, Oxigraph, and HelixDB against the same dataset,
-semantic questions, correctness expectations, and controlled workload.
+Keep this adapter as optional research. Backend benchmarking and permanent
+selection are not part of the current developer-preview critical path; revisit
+them only when a user-facing graph workload creates a concrete product decision.

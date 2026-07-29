@@ -9,10 +9,15 @@
     "build": "tsc",
     "field-test:trusted-memory:prepare": "node tests/field-tests/trusted-memory-cross-tool/prepare.mjs",
     "field-test:trusted-memory:validate": "node tests/field-tests/trusted-memory-cross-tool/validate.mjs",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run --config vitest.config.ts",
+    "test:package": "vitest run --config vitest.package.config.ts",
+    "test:research": "vitest run --config vitest.config.ts tests/graph-projection.test.ts tests/graph-research/oxigraph-adapter.test.ts",
+    "test:research:helix": "vitest run --config vitest.research-helix.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
     "typecheck": "tsc --noEmit",
-    "typecheck:test": "tsc --noEmit -p tsconfig.test.json"
+    "typecheck:test": "tsc --noEmit -p tsconfig.test.json",
+    "verify": "npm run typecheck && npm run typecheck:test && npm test && npm run test:package && npm run build && npm pack --dry-run",
+    "verify:all": "npm run verify && npm run test:research:helix"
   },
   "license": "MIT",
   "dependencies": {

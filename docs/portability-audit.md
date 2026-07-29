@@ -2,6 +2,12 @@
 
 Last verified: 2026-07-22
 
+> **Historical release evidence:** This audit records the `0.1.0-dev.2`
+> clean-clone and package-consumer run. It is not the current package-status or
+> verification reference. Use [continuation.md](./continuation.md) and
+> [ci.md](./ci.md) for the published `0.1.0-dev.3` state and current
+> Docker-free `npm run verify` gate.
+
 This audit proves that the Developer Preview can be installed, validated,
 packed, and consumed without relying on the original checkout or its local
 state. The canonical continuation summary is in

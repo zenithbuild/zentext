@@ -1,6 +1,6 @@
 # Zentext continuation guide
 
-Last verified: 2026-07-23
+Last verified: 2026-07-27
 
 This document is the durable starting point for continuing Zentext from a new
 machine. It describes the implemented repository and published package, not the
@@ -18,22 +18,26 @@ Zentext cannot capture or transfer hidden model state, private provider memory,
 or an agent's unrecorded reasoning. A receiving tool only gets the records and
 repacked context that Zentext explicitly persists or exports.
 
+The current preview supports serial continuation across tools and providers
+that access the same local SQLite store, plus explicit text/JSON/Markdown/prompt
+views. It does not yet synchronize or transfer the canonical store between
+machines. Replacement-machine recovery still requires a deliberate private
+backup and restore of the local project-store directory.
+
 ## Current package and release state
 
 - Package: public, unscoped npm package `zentext`
-- Canonical published Developer Preview: `0.1.0-dev.2`
-- npm dist-tags: both `latest` and `next` resolve to `0.1.0-dev.2`
-- Merged and tagged repository version: `0.1.0-dev.3` (npm publication
-  awaiting the required interactive OTP)
+- Canonical published Developer Preview: `0.1.0-dev.3`
+- npm dist-tags: `next` resolves to `0.1.0-dev.3`; `latest` remains
+  `0.1.0-dev.2`
+- Git tag and GitHub prerelease: `v0.1.0-dev.3`
 - License: MIT
 - Binaries: `zentext` and `zentext-mcp`
 - Publish configuration: npm tag `next`
 
-The published versions remain `0.1.0-dev.0`, `0.1.0-dev.1`, and
-`0.1.0-dev.2`. The first two are historical previews. Version
-`0.1.0-dev.3` is merged, tagged, and available as a GitHub prerelease. It does
-not become the published Developer Preview until the exact validated tarball is
-published and the registry-installed smoke test passes.
+Published versions are `0.1.0-dev.0` through `0.1.0-dev.3`.
+`0.1.0-dev.3` was published on 2026-07-24 under the `next` tag after its
+packed-package validation passed.
 The original pre-publish reports remain useful point-in-time evidence, but
 their readiness language is not the current registry status.
 
@@ -132,9 +136,9 @@ of this preview.
 - `memory.repack`
 
 MCP mutation tools are not implemented. The public CLI is the supported write
-surface for tasks and handoffs in the published preview. The current development
-branch also exposes the typed SDK and `zentext rpc`; both reuse the same
-validated writer for mutations.
+surface for tasks and handoffs in the published preview. The published package
+also exposes the typed SDK and `zentext rpc`; both reuse the same validated
+writer for mutations.
 
 ### Stable integration surface
 
@@ -155,29 +159,44 @@ records into continuation context. Field-test runners and their captured
 results prove behavior across tools and providers, but they are not part of the
 published runtime package.
 
+### Graph research adapters
+
+The backend-neutral graph schema is a read-only projection over canonical
+MemoryStore records. Oxigraph and HelixDB are research adapters over that
+projection; neither is a writable or canonical product backend. Oxigraph runs
+in process. HelixDB research verification requires a Docker-compatible
+container runtime and is intentionally outside release-critical tests.
+
 ## Install, build, test, and pack
 
 From a fresh clone on a supported Node release:
 
 ```bash
 npm ci
-npm run typecheck
-npm run typecheck:test
-npm test
-npm run build
-npm pack --dry-run
-npm pack
+npm run verify
 ```
 
-The generated tarball must then be installed into a separate temporary consumer
-directory. Verify the CLI workflow, stale-handoff rejection, MCP startup and
-tool listing, package contents, and both SQLite adapters as described in
-[the portability audit](./portability-audit.md).
+`npm run verify` is the authoritative Docker-free release-critical gate. It
+runs production and test type checking, default product tests,
+`tests/npm-pack.test.ts` in its explicit packed-package suite, the build, and
+`npm pack --dry-run`. The packed-package suite installs the generated tarball
+into isolated consumers and verifies CLI, SDK, RPC, MCP, stale-state behavior,
+package contents, and both SQLite adapters.
+
+Graph research can be checked independently:
+
+```bash
+npm run test:research
+npm run test:research:helix # requires Docker; fails if Docker is unavailable
+npm run verify:all          # release-critical gate plus HelixDB
+```
 
 ## Known limitations
 
 - No hidden model state or provider memory transfer
 - No MCP write tools or general-purpose write CLI
+- No built-in canonical-store transfer, archive import, or live synchronization
+  between machines
 - No cloud sync, accounts, auth, UI, vector retrieval, or concurrent-agent
   coordination
 - Node 26 is experimental; Node 20 is unsupported
@@ -247,9 +266,8 @@ Surface** merged through PR #64:
 8. #34 — structured stdio RPC
 
 All eight trusted-memory issues are closed. Release `0.1.0-dev.3` is merged,
-tagged, and available as a GitHub prerelease; npm publication remains blocked
-on the required interactive OTP, so npm `next` and `latest` still resolve to
-`0.1.0-dev.2`.
+tagged, available as a GitHub prerelease, and published to npm under `next`.
+The stable `latest` tag remains on `0.1.0-dev.2`.
 
 PR #66 closes issue #35 with a thin versioned presentation layer over the same
 `ContinuationView`. Canonical formatter identifiers are `generic`, `codex`,
@@ -275,3 +293,5 @@ write.
 
 Deterministic Node 22 and Node 24 validation is enforced by
 `.github/workflows/ci.yml`. See [the CI and manual release gates](./ci.md).
+The later backend-neutral graph schema, Oxigraph adapter, and HelixDB adapter
+remain isolated research work and do not change the canonical SQLite backend.

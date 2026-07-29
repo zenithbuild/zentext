@@ -1,8 +1,18 @@
-# MCP Tools
+# MCP Tools — historical design proposal
 
-This document defines the Stage 1 MCP tool surface for Zentext. Tool names and
-descriptions matter for agent behavior, so the surface is kept small, clear, and
-agent-readable.
+> **Historical planning document:** This file preserves the original proposed
+> Stage 1 MCP surface. It is not the current tool reference. The implemented
+> Developer Preview exposes exactly six read-only tools:
+> `memory.continuation`, `memory.read`, `memory.list`, `memory.query`,
+> `memory.search`, and `memory.repack`. Every tool requires an explicit
+> `project_id`; the server does not resolve a project from cwd.
+>
+> `memory.write`, `memory.handoff`, and `memory.update` below are unimplemented
+> proposals, not current or promised capabilities. Use [mcp.md](./mcp.md) as the
+> authoritative MCP documentation.
+
+The original proposal is retained because tool names and descriptions were part
+of the Stage 1 product-design history.
 
 ## Design principles
 
@@ -36,7 +46,7 @@ and `memory.repack` to load ready-to-use agent context at session start.
 
 ---
 
-### memory.write
+### memory.write (unimplemented proposal)
 
 **Purpose:** Create a new memory record (task, decision, blocker, handoff, log,
 validation, policy, custom).
@@ -54,7 +64,7 @@ write trivial noise. Do not write secrets.
 **Safety concerns:** Reject records that appear to contain secrets (heuristic
 check). Reject overly large payloads. Sanitize log excerpts.
 
-**MVP status:** MVP.
+**Current status:** Not implemented.
 
 ---
 
@@ -76,7 +86,7 @@ current blockers?", "what decisions exist about auth?") without loading everythi
 
 ---
 
-### memory.handoff
+### memory.handoff (unimplemented proposal)
 
 **Purpose:** Create a handoff record summarizing the current session for the next
 agent or teammate.
@@ -92,7 +102,7 @@ explicitly asked to hand off. This is the primary bridge between agents.
 **Safety concerns:** Do not include secrets in handoff text. Sanitize any command
 excerpts.
 
-**MVP status:** MVP.
+**Current status:** Not implemented.
 
 ---
 
@@ -117,7 +127,7 @@ bloated or stale records by default.
 
 ---
 
-### memory.update
+### memory.update (unimplemented proposal)
 
 **Purpose:** Update an existing record (status change, resolution, supersession,
 field edits).
@@ -133,7 +143,7 @@ possible.
 **Safety concerns:** Reject updates that introduce secrets. Reject destructive
 silent deletes in favor of status changes where it matters.
 
-**MVP status:** MVP.
+**Current status:** Not implemented.
 
 ---
 
@@ -160,12 +170,12 @@ Tool names affect how reliably agents call them. `memory.*` is accepted for Stag
 1. Description wording remains testable and may be tuned with real-agent evidence.
 See [`open-decisions.md`](./open-decisions.md).
 
-## Project resolution
+## Project resolution (historical proposal)
 
-In Stage 1, the MCP server resolves the project from its current working
-directory and serves one project at a time. Tool inputs do not accept `project`.
-Stored/output records still include the resolved `project` id. Explicit project
-routing is future scope.
+The original proposal resolved one project from the MCP server's current
+working directory. The implemented server does not do this. Every current MCP
+tool requires an explicit `project_id`, and unknown IDs return a structured
+project-not-found error.
 
 ## Out of scope for the MVP tool surface
 

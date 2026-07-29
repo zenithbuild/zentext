@@ -1,6 +1,6 @@
 # Zentext replacement-machine and release recovery runbook
 
-Last verified: 2026-07-22
+Last verified: 2026-07-27
 
 Use this runbook when the original development laptop is unavailable or when a
 clean machine must reproduce the Developer Preview. It contains no credentials,
@@ -11,12 +11,12 @@ recovery codes, private keys, tokens, or local database contents.
 - GitHub account `judahbsullivan` is an administrator of the `zenithbuild`
   organization and has administrator access to `zenithbuild/zentext`.
 - npm lists `judahsullivan` as an owner of the public `zentext` package.
-- This machine is not currently authenticated to npm: `npm whoami` returns an
-  authentication error. Do not infer publish access from package ownership.
-- Published versions are `0.1.0-dev.0`, `0.1.0-dev.1`, and
-  `0.1.0-dev.2`; both `latest` and `next` currently resolve to
-  `0.1.0-dev.2`.
-- There are currently no Git tags and no GitHub releases for this repository.
+- Published versions are `0.1.0-dev.0` through `0.1.0-dev.3`; `next`
+  resolves to `0.1.0-dev.3` and `latest` remains on `0.1.0-dev.2`.
+- Git tag and GitHub prerelease `v0.1.0-dev.3` exist for the published
+  Developer Preview.
+- Local npm authentication is intentionally not treated as durable release
+  state. Confirm it with `npm whoami` before any release operation.
 
 Access state changes independently of the repository. Recheck it from the
 replacement machine before relying on this baseline.
@@ -52,10 +52,7 @@ appropriate.
    git clone https://github.com/zenithbuild/zentext.git
    cd zentext
    npm ci
-   npm run typecheck
-   npm run typecheck:test
-   npm test
-   npm run build
+   npm run verify
    ```
 
 5. If release work is required, restore npm authentication through npm's
@@ -91,8 +88,9 @@ For each future package release:
    npm authentication/2FA.
 6. Inspect the published package and dist-tags after publication.
 
-The M0 batch establishes this convention but does not create a tag, GitHub
-release, npm publication, or dist-tag change.
+The historical M0 batch established this convention. The subsequent
+`v0.1.0-dev.3` tag, GitHub prerelease, npm publication, and `next` dist-tag
+change were completed on 2026-07-24.
 
 ## Rebuild and inspect the package
 
@@ -100,12 +98,16 @@ Use a clean clone at the intended release commit:
 
 ```bash
 npm ci
-npm run typecheck
-npm run typecheck:test
-npm test
-npm run build
-npm pack --dry-run
+npm run verify
 npm pack
+```
+
+`npm run verify` is the authoritative release-critical sequence and does not
+require Docker. HelixDB is optional research infrastructure:
+
+```bash
+npm run test:research
+npm run test:research:helix # requires Docker and fails clearly without it
 ```
 
 Inspect the generated tarball before installing or publishing it:
@@ -154,6 +156,11 @@ machines and clones. The live project directory is:
 Run `zentext status` inside the project to print the project ID, store path, and
 schema version. The current Developer Preview uses SQLite migration/schema
 version 1.
+
+Zentext does not currently provide a versioned archive export/import command or
+live cross-machine synchronization. The backup and restore steps below are a
+deliberate manual recovery procedure for private canonical store data; exported
+continuation prompts and handoff views are not substitutes for the database.
 
 Projects without a Git origin use an ID derived from their absolute path. That
 ID is not portable when the absolute path changes. The current CLI does not

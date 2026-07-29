@@ -41,20 +41,8 @@ jobs:
       - name: Install exact dependencies
         run: npm ci
 
-      - name: Typecheck production
-        run: npm run typecheck
-
-      - name: Typecheck tests
-        run: npm run typecheck:test
-
-      - name: Run deterministic tests and packed-consumer checks
-        run: npm test
-
-      - name: Build package
-        run: npm run build
-
-      - name: Inspect publishable package
-        run: npm pack --dry-run
+      - name: Run release-critical verification
+        run: npm run verify
 
       - name: Check pull-request diff
         if: github.event_name == 'pull_request'

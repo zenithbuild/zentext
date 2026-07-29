@@ -16,6 +16,6 @@
     "exactOptionalPropertyTypes": false,
     "noEmit": true
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts"],
+  "include": ["src/**/*.ts", "tests/**/*.ts", "vitest*.ts"],
   "exclude": ["node_modules", "dist"]
 }

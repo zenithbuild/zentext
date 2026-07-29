@@ -186,6 +186,13 @@ Try one of the following:
 - `npx zentext@next` installs a prerelease tagged `next`, not the stable `latest`.
 - General write commands (`zentext add`, `zentext edit`) are not in this preview.
 - MCP write tools are not in this preview.
+- Tool/provider switching currently reads the same local SQLite store or an
+  explicitly exported continuation view. Zentext does not yet transfer or
+  synchronize the canonical store between machines; use the private manual
+  backup/restore procedure in [`recovery-runbook.md`](./recovery-runbook.md).
+- Oxigraph and HelixDB are read-only graph research adapters. SQLite remains the
+  canonical backend, and Docker is not required to install, use, or verify the
+  Developer Preview.
 - The repository contains a normalized native Codex desktop result plus
   OpenClaw, Gemini, and Ollama participants under
   `tests/field-tests/trusted-memory-cross-tool/`. Provider availability and
