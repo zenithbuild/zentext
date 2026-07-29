@@ -14,6 +14,15 @@ fixture and a backend-neutral query contract.
 - MemoryStore interface: unchanged (`1.3`)
 - Public SDK/RPC/MCP/CLI exposure: none
 
+Run the Docker-free graph research checks with:
+
+```bash
+npm run test:research
+```
+
+These tests also remain in the default product suite because they require no
+external service.
+
 ## Architecture
 
 ```

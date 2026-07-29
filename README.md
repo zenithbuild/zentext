@@ -13,6 +13,11 @@ MCP server are views over that same canonical state. Zentext is a local-first
 project memory layer for AI tools; it does not transfer hidden model state or
 depend on conversation history.
 
+In the current Developer Preview, continuation is portable across tools and
+providers that can access the same local store, or through an explicitly
+exported continuation view. Zentext does not yet transfer or synchronize the
+canonical SQLite store between machines.
+
 ## Why Structured Project Memory
 
 An exported summary captures one moment. As work continues, that text can become
@@ -166,7 +171,41 @@ semantically equal continuation state. See the
   validate serial continuation across unrelated tools. They do not prove
   orchestration, concurrent-agent coordination, hidden-state transfer, or
   universal provider availability.
+- Canonical memory remains in the local SQLite store. Moving it to another
+  machine currently requires a deliberate private store backup and restore;
+  versioned archive export/import and live synchronization are planned work.
+- The Oxigraph and HelixDB adapters are read-only graph research. SQLite remains
+  the canonical product backend, and Docker is not required for normal use or
+  release-critical verification.
 - Enterprise features (cloud, sync, auth, vector search) are out of scope for this release.
+
+## Contributor verification
+
+From a clean clone on supported Node.js 22 or 24:
+
+```bash
+npm ci
+npm run verify
+```
+
+`verify` runs production and test type checking, Docker-free product tests,
+packed-package consumer tests, the build, and `npm pack --dry-run`.
+
+Optional graph research commands are separate:
+
+```bash
+# Backend-neutral graph projection plus in-process Oxigraph research
+npm run test:research
+
+# HelixDB integration; requires a working Docker-compatible runtime
+npm run test:research:helix
+
+# Release-critical verification followed by the HelixDB integration
+npm run verify:all
+```
+
+The explicit HelixDB command fails clearly when its required container runtime
+is unavailable; the tests are not silently skipped.
 
 ## Documentation
 

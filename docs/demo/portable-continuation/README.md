@@ -42,7 +42,8 @@ automation.
 
 The script:
 
-1. packs `zentext@0.1.0-dev.2` into a temporary directory;
+1. packs the version declared by the current checkout's `package.json` into a
+   temporary directory;
 2. installs that tarball into an isolated consumer with its own npm cache;
 3. initializes an isolated demo project and Zentext home;
 4. creates a task and runs the Tool A work boundary;
@@ -62,6 +63,10 @@ screenshot checkpoints remain.
 - [Full transcript](./transcript.txt)
 - [Screenshot checkpoints](./checkpoints/)
 - [45–60 second recording plan](./recording-plan.md)
+
+The checked-in transcript and checkpoints are historical evidence captured
+from the `0.1.0-dev.2` run. Running the script again validates the current
+checkout without rewriting that point-in-time evidence.
 
 Command text is derived from the actual process invocation, and output is
 captured directly from stdout/stderr. The automatic sanitizer replaces only the
@@ -87,5 +92,7 @@ do not edit the checkpoint text.
 
 This demonstrates persistent external project memory. It does not transfer
 hidden model state, migrate a conversation, resume a provider session, or
-orchestrate concurrent agents. SQLite structured records remain canonical; the
-CLI, JSON, Markdown, prompt, and optional MCP surfaces remain views.
+orchestrate concurrent agents. Tool A and Tool B use the same isolated local
+SQLite store; this demo does not transfer canonical memory between machines.
+SQLite structured records remain canonical; the CLI, JSON, Markdown, prompt,
+and optional MCP surfaces remain views.
